@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rencana Pembelajaran XI AT - Gasal 26-27</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#15803d',
+                            900: '#14532d',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+        }
+        .fade-in {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .toast-enter {
+            animation: slideInRight 0.3s forwards;
+        }
+        .toast-leave {
+            animation: slideOutRight 0.3s forwards;
+        }
+        @keyframes slideInRight {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        @keyframes slideOutRight {
+            from { transform: translateX(0); opacity: 1; }
+            to { transform: translateX(100%); opacity: 0; }
+        }
+        /* Custom scrollbar for textareas */
+        textarea::-webkit-scrollbar {
+            width: 8px;
+        }
+        textarea::-webkit-scrollbar-track {
+            background: #f1f5f9; 
+            border-radius: 4px;
+        }
+        textarea::-webkit-scrollbar-thumb {
+            background: #cbd5e1; 
+            border-radius: 4px;
+        }
+        textarea::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8; 
+        }
+    </style>
+</head>
+<body class="h-screen flex overflow-hidden bg-slate-50">
+
+    <!-- Sidebar -->
+    <aside class="w-20 lg:w-64 bg-brand-900 text-white flex flex-col transition-all duration-300 z-20 shadow-xl">
+        <div class="h-16 flex items-center justify-center lg:justify-start lg:px-6 border-b border-brand-700">
+            <i class="fa-solid fa-leaf text-2xl text-brand-500"></i>
+            <span class="ml-3 font-bold text-lg hidden lg:block truncate">KBM XI AT</span>
+        </div>
+        
+        <nav class="flex-1 py-6 flex flex-col gap-2 px-3">
+            <button onclick="switchTab('jadwal')" id="btn-jadwal" class="nav-btn w-full flex items-center px-3 py-3 rounded-xl bg-brand-700 text-white transition-all hover:bg-brand-600">
+                <i class="fa-solid fa-calendar-week text-xl lg:w-6 text-center"></i>
+                <span class="ml-3 font-medium hidden lg:block">Jadwal & Waktu</span>
+            </button>
+            <button onclick="switchTab('rpp')" id="btn-rpp" class="nav-btn w-full flex items-center px-3 py-3 rounded-xl text-brand-100 transition-all hover:bg-brand-700 hover:text-white">
+                <i class="fa-solid fa-book-open text-xl lg:w-6 text-center"></i>
+                <span class="ml-3 font-medium hidden lg:block">RPP & Jurnal</span>
+            </button>
+        </nav>
+        
+        <div class="p-4 border-t border-brand-700 text-center lg:text-left">
+            <div class="w-10 h-10 mx-auto lg:mx-0 rounded-full bg-brand-600 flex items-center justify-center text-white font-bold">
+                FP
+            </div>
+            <div class="mt-2 hidden lg:block">
+                <p class="text-sm font-semibold truncate">Fajar Dwi Pamuji</p>
+                <p class="text-xs text-brand-100">Guru Agribisnis Ternak</p>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col h-screen overflow-hidden relative">
+        <!-- Header -->
+        <header class="h-16 bg-white shadow-sm flex items-center justify-between px-6 z-10">
+            <h1 id="header-title" class="text-xl font-semibold text-slate-800">Jadwal & Waktu Mengajar</h1>
+            <div class="flex items-center gap-2 text-sm text-slate-500 font-medium">
+                <i class="fa-regular fa-clock"></i>
+                <span id="current-time">00:00</span> WIB
+            </div>
+        </header>
+
+        <!-- Scrollable Content Area -->
+        <div class="flex-1 overflow-y-auto p-4 lg:p-8">
+            
+            <!-- JADWAL VIEW -->
+            <div id="view-jadwal" class="fade-in space-y-6 max-w-6xl mx-auto">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Selasa -->
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden hover:shadow-md transition-shadow">
+                        <div class="bg-blue-50 px-5 py-4 border-b border-blue-100 flex justify-between items-center">
+                            <h2 class="text-lg font-bold text-blue-900">Selasa</h2>
+                            <span class="bg-blue-600 text-white text-xs font-bold px-2 py-1 rounded-lg">XI AT 1</span>
+                        </div>
+                        <div class="p-5 space-y-4">
+                            <div class="flex items-start gap-3 text-slate-600">
+                                <i class="fa-solid fa-door-open mt-1 text-slate-400 w-5"></i>
+                                <div>
+                                    <p class="font-medium text-slate-800">Ruang 46</p>
+                                    <p class="text-sm">Mata Pelajaran: 03.01.02</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3 text-slate-600">
+                                <i class="fa-regular fa-clock mt-1 text-slate-400 w-5"></i>
+                                <div class="w-full">
+                                    <p class="font-medium text-slate-800">Sesi 1 (Jam 2-3)</p>
+                                    <p class="text-sm">07:40 - 09:00</p>
+                                    <div class="my-2 p-2 bg-yellow-50 text-yellow-800 text-xs rounded-lg border border-yellow-200 flex items-center justify-center">
+                                        <i class="fa-solid fa-mug-hot mr-2"></i> Istirahat (09:00 - 09:15)
+                                    </div>
+                                    <p class="font-medium text-slate-800">Sesi 2 (Jam 4-7)</p>
+                                    <p class="text-sm">09:15 - 11:55</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Rabu -->
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden hover:shadow-md transition-shadow">
+                        <div class="bg-green-50 px-5 py-4 border-b border-green-100 flex justify-between items-center">
+                            <h2 class="text-lg font-bold text-green-900">Rabu</h2>
+                            <span class="bg-brand-600 text-white text-xs font-bold px-2 py-1 rounded-lg">XI AT 2</span>
+                        </div>
+                        <div class="p-5 space-y-4">
+                            <div class="flex items-start gap-3 text-slate-600">
+                                <i class="fa-solid fa-door-open mt-1 text-slate-400 w-5"></i>
+                                <div>
+                                    <p class="font-medium text-slate-800">Ruang 38</p>
+                                    <p class="text-sm">Mata Pelajaran: 03.01.02</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3 text-slate-600">
+                                <i class="fa-regular fa-clock mt-1 text-slate-400 w-5"></i>
+                                <div class="w-full">
+                                    <p class="font-medium text-slate-800">Sesi 1 (Jam 1-3)</p>
+                                    <p class="text-sm">07:00 - 09:00</p>
+                                    <div class="my-2 p-2 bg-yellow-50 text-yellow-800 text-xs rounded-lg border border-yellow-200 flex items-center justify-center">
+                                        <i class="fa-solid fa-mug-hot mr-2"></i> Istirahat (09:00 - 09:15)
+                                    </div>
+                                    <p class="font-medium text-slate-800">Sesi 2 (Jam 4-6)</p>
+                                    <p class="text-sm">09:15 - 11:15</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Kamis -->
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden hover:shadow-md transition-shadow">
+                        <div class="bg-purple-50 px-5 py-4 border-b border-purple-100 flex justify-between items-center">
+                            <h2 class="text-lg font-bold text-purple-900">Kamis</h2>
+                            <span class="bg-purple-600 text-white text-xs font-bold px-2 py-1 rounded-lg">XI AT 3</span>
+                        </div>
+                        <div class="p-5 space-y-4">
+                            <div class="flex items-start gap-3 text-slate-600">
+                                <i class="fa-solid fa-door-open mt-1 text-slate-400 w-5"></i>
+                                <div>
+                                    <p class="font-medium text-slate-800">Ruang 39</p>
+                                    <p class="text-sm">Mata Pelajaran: 03.01.02</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3 text-slate-600">
+                                <i class="fa-regular fa-clock mt-1 text-slate-400 w-5"></i>
+                                <div class="w-full">
+                                    <p class="font-medium text-slate-800">Sesi 1 (Jam 1-3)</p>
+                                    <p class="text-sm">07:00 - 09:00</p>
+                                    <div class="my-2 p-2 bg-yellow-50 text-yellow-800 text-xs rounded-lg border border-yellow-200 flex items-center justify-center">
+                                        <i class="fa-solid fa-mug-hot mr-2"></i> Istirahat (09:00 - 09:15)
+                                    </div>
+                                    <p class="font-medium text-slate-800">Sesi 2 (Jam 4-6)</p>
+                                    <p class="text-sm">09:15 - 11:15</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                    <h3 class="text-lg font-bold text-slate-800 mb-4">Referensi Waktu Bel (Senin - Kamis)</h3>
+                    <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-3 text-sm text-center">
+                        <div class="p-3 bg-slate-50 rounded-xl border border-slate-100">
+                            <div class="font-bold text-slate-700">Jam 1</div>
+                            <div class="text-slate-500">07:00 - 07:40</div>
+                        </div>
+                        <div class="p-3 bg-slate-50 rounded-xl border border-slate-100">
+                            <div class="font-bold text-slate-700">Jam 2</div>
+                            <div class="text-slate-500">07:40 - 08:20</div>
+                        </div>
+                        <div class="p-3 bg-slate-50 rounded-xl border border-slate-100">
+                            <div class="font-bold text-slate-700">Jam 3</div>
+                            <div class="text-slate-500">08:20 - 09:00</div>
+                        </div>
+                        <div class="p-3 bg-slate-50 rounded-xl border border-slate-100">
+                            <div class="font-bold text-slate-700">Jam 4</div>
+                            <div class="text-slate-500">09:15 - 09:55</div>
+                        </div>
+                        <div class="p-3 bg-slate-50 rounded-xl border border-slate-100">
+                            <div class="font-bold text-slate-700">Jam 5</div>
+                            <div class="text-slate-500">09:55 - 10:35</div>
+                        </div>
+                        <div class="p-3 bg-slate-50 rounded-xl border border-slate-100">
+                            <div class="font-bold text-slate-700">Jam 6</div>
+                            <div class="text-slate-500">10:35 - 11:15</div>
+                        </div>
+                        <div class="p-3 bg-slate-50 rounded-xl border border-slate-100">
+                            <div class="font-bold text-slate-700">Jam 7</div>
+                            <div class="text-slate-500">11:15 - 11:55</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RPP VIEW -->
+            <div id="view-rpp" class="hidden fade-in space-y-6 max-w-6xl mx-auto h-full flex flex-col">
+                <!-- Dropdown Pilih Pekan -->
+                <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div class="flex-1">
+                        <label class="block text-sm font-medium text-slate-500 mb-1">Pilih Pekan Pembelajaran</label>
+                        <select id="week-selector" onchange="loadWeekData()" class="w-full bg-slate-50 border border-slate-300 text-slate-900 text-base rounded-xl focus:ring-brand-500 focus:border-brand-500 block p-3">
+                            <!-- Options akan diisi oleh JS -->
+                        </select>
+                    </div>
+                    <div class="text-right flex-1 sm:text-right w-full sm:w-auto">
+                        <p class="text-sm text-slate-500">Topik Utama</p>
+                        <p id="rpp-topic" class="font-bold text-lg text-brand-700">Memuat...</p>
+                    </div>
+                </div>
+
+                <!-- Konten RPP & Jurnal -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 flex-1 min-h-[500px]">
+                    
+                    <!-- Ringkasan RPP (Kiri) -->
+                    <div class="lg:col-span-4 bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden flex flex-col h-full">
+                        <div class="bg-slate-50 px-5 py-4 border-b border-slate-200">
+                            <h3 class="font-bold text-slate-800"><i class="fa-solid fa-list-check text-brand-500 mr-2"></i>Panduan Pelaksanaan</h3>
+                        </div>
+                        <div class="p-5 overflow-y-auto flex-1 space-y-5" id="rpp-guide">
+                            <!-- Konten panduan RPP dinamis -->
+                        </div>
+                    </div>
+
+                    <!-- Jurnal / Catatan per Kelas (Kanan) -->
+                    <div class="lg:col-span-8 bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden flex flex-col h-full">
+                        <div class="bg-slate-50 px-5 py-4 border-b border-slate-200 flex justify-between items-center">
+                            <h3 class="font-bold text-slate-800"><i class="fa-solid fa-pen-to-square text-brand-500 mr-2"></i>Jurnal & Keterangan Pelaksanaan</h3>
+                            <button onclick="saveJournal()" class="bg-brand-600 hover:bg-brand-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors">
+                                <i class="fa-solid fa-floppy-disk mr-2"></i>Simpan Catatan
+                            </button>
+                        </div>
+                        
+                        <div class="p-5 flex-1 overflow-y-auto space-y-6">
+                            <!-- Kelas XI AT 1 -->
+                            <div class="border border-blue-100 rounded-xl overflow-hidden">
+                                <div class="bg-blue-50 px-4 py-2 border-b border-blue-100 flex justify-between">
+                                    <span class="font-bold text-blue-900">XI AT 1 (Selasa)</span>
+                                </div>
+                                <textarea id="note-xi-at-1" rows="3" class="w-full p-4 border-0 focus:ring-0 text-slate-700 resize-none" placeholder="Isi catatan, progres siswa, atau evaluasi kelas ini..."></textarea>
+                            </div>
+
+                            <!-- Kelas XI AT 2 -->
+                            <div class="border border-green-100 rounded-xl overflow-hidden">
+                                <div class="bg-green-50 px-4 py-2 border-b border-green-100 flex justify-between">
+                                    <span class="font-bold text-green-900">XI AT 2 (Rabu)</span>
+                                </div>
+                                <textarea id="note-xi-at-2" rows="3" class="w-full p-4 border-0 focus:ring-0 text-slate-700 resize-none" placeholder="Isi catatan, progres siswa, atau evaluasi kelas ini..."></textarea>
+                            </div>
+
+                            <!-- Kelas XI AT 3 -->
+                            <div class="border border-purple-100 rounded-xl overflow-hidden">
+                                <div class="bg-purple-50 px-4 py-2 border-b border-purple-100 flex justify-between">
+                                    <span class="font-bold text-purple-900">XI AT 3 (Kamis)</span>
+                                </div>
+                                <textarea id="note-xi-at-3" rows="3" class="w-full p-4 border-0 focus:ring-0 text-slate-700 resize-none" placeholder="Isi catatan, progres siswa, atau evaluasi kelas ini..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Toast Notification Container -->
+        <div id="toast-container" class="absolute bottom-6 right-6 z-50 flex flex-col gap-2"></div>
+    </main>
+
+    <script>
+        // Data Silabus / RPP Per Pekan
+        const rppData = [
+            {
+                pekan: "Pekan 1 (M3 Juli)",
+                topik: "1. Biosecurity",
+                panduan: [
+                    { title: "Briefing Teori (Jam ke-1/2)", content: "Pengenalan zona biosecurity (Merah, Kuning, Hijau), rute penyebaran penyakit, dan SOP masuk farm." },
+                    { title: "Praktikum (Jam ke-3 s.d akhir)", content: "Siswa dibagi kelompok melakukan simulasi desinfeksi sepatu/boots, cuci tangan, dan penyemprotan area luar kandang." },
+                    { title: "Evaluasi", content: "Siswa membuat ringkasan zona biosecurity di LKPD." }
+                ]
+            },
+            {
+                pekan: "Pekan 2 (M4 Juli)",
+                topik: "2. Memelihara peralatan farm",
+                panduan: [
+                    { title: "Briefing Teori (Jam ke-1/2)", content: "Pengenalan jenis tempat pakan (TMA, BMA), tempat minum (TMA, Nipple), dan pemanas (Gasolec/Heater)." },
+                    { title: "Praktikum (Jam ke-3 s.d akhir)", content: "Siswa membongkar, membersihkan, dan merakit ulang tempat minum gantung. Uji coba kalibrasi pemanas." },
+                    { title: "Evaluasi", content: "Ceklis kelengkapan dan kondisi fungsi alat." }
+                ]
+            },
+            {
+                pekan: "Pekan 3 (M1 Agustus)",
+                topik: "3. Sanitasi kandang & persiapan",
+                panduan: [
+                    { title: "Briefing Teori (Jam ke-1/2)", content: "Prosedur istirahat kandang dan langkah-langkah pencucian yang benar (cleaning, washing, disinfecting)." },
+                    { title: "Praktikum (Jam ke-3 s.d akhir)", content: "Kerja bakti pembersihan area kandang, pengapuran dinding/lantai, dan penebaran litter (sekam) untuk persiapan chick-in." }
+                ]
+            },
+            {
+                pekan: "Pekan 4 (M2 Agustus)",
+                topik: "4. Brooding anak unggas",
+                panduan: [
+                    { title: "Briefing Teori (Jam ke-1/2)", content: "Manajemen masa kritis DOC. Suhu, kelembaban, dan pelebaran sekat brooding." },
+                    { title: "Praktikum (Jam ke-3 s.d akhir)", content: "Set up pemanas, tebar DOC (simulasi/real), evaluasi penyebaran DOC, dan praktik meraba tembolok (Crop Fill)." },
+                    { title: "Evaluasi", content: "Laporan crop fill 8 jam dan 24 jam pertama." }
+                ]
+            },
+            {
+                pekan: "Pekan 5 (M3 Agustus)",
+                topik: "5. Membesarkan unggas (Starter)",
+                panduan: [
+                    { title: "Briefing Teori (Jam ke-1/2)", content: "Manajemen ventilasi transisi, kontrol amonia, dan program pencahayaan." },
+                    { title: "Praktikum (Jam ke-3 s.d akhir)", content: "Pengaturan buka tutup tirai, pelebaran area kandang secara bertahap, observasi tingkah laku ayam." }
+                ]
+            },
+            {
+                pekan: "Pekan 6 (M4 Agustus)",
+                topik: "5. Membesarkan unggas (Grower)",
+                panduan: [
+                    { title: "Briefing Teori (Jam ke-1/2)", content: "Standar bobot badan, hitung keseragaman (uniformity), dan teknik penipisan (culling)." },
+                    { title: "Praktikum (Jam ke-3 s.d akhir)", content: "Sampling penimbangan bobot ayam secara acak, pemisahan ayam kuntet (culling) ke pen khusus." }
+                ]
+            },
+            {
+                pekan: "Pekan 7 (M1 September)",
+                topik: "6. Pakan Unggas",
+                panduan: [
+                    { title: "Briefing Teori (Jam ke-1/2)", content: "Kalkulasi Feed Intake (FI), rumus Feed Conversion Ratio (FCR), jenis pakan (crumble, pellet)." },
+                    { title: "Praktikum (Jam ke-3 s.d akhir)", content: "Praktik distribusi pakan yang merata, menghitung sisa pakan, dan latihan menghitung FCR berdasarkan data sampling." }
+                ]
+            },
+            {
+                pekan: "Pekan 8 (M2 September)",
+                topik: "Asesmen Tengah Semester (ATS)",
+                panduan: [
+                    { title: "Pelaksanaan Ujian", content: "Evaluasi tertulis/praktik untuk materi KD 1 sampai 6." }
+                ]
+            },
+            {
+                pekan: "Pekan 9 (M3 September)",
+                topik: "7. Mencegah penyakit unggas",
+                panduan: [
+                    { title: "Briefing Teori (Jam ke-1/2)", content: "Mengenal penyakit ND, Gumboro, dan Snot. Program vaksinasi dan pemberian vitamin/elektrolit." },
+                    { title: "Praktikum (Jam ke-3 s.d akhir)", content: "Simulasi vaksinasi tetes mata/mulut, atau pencampuran vitamin/vaksin aktif melalui air minum." }
+                ]
+            },
+            {
+                pekan: "Pekan 10 (M4 September)",
+                topik: "8. Menjaga kualitas produk",
+                panduan: [
+                    { title: "Briefing Teori (Jam ke-1/2)", content: "Persiapan panen, cara penangkapan ayam yang meminimalisir stres dan memar." },
+                    { title: "Praktikum (Jam ke-3 s.d akhir)", content: "Simulasi penangkapan ayam (tangkap kaki bawah, hindari sayap), penyusunan ayam ke dalam keranjang (crate)." }
+                ]
+            },
+            {
+                pekan: "Pekan 11 (M1 Oktober)",
+                topik: "9. Menangani kotoran (Part 1)",
+                panduan: [
+                    { title: "Briefing Teori (Jam ke-1/2)", content: "Dampak amonia bagi pernapasan ayam dan lingkungan. Manajemen litter agar tidak basah." },
+                    { title: "Praktikum (Jam ke-3 s.d akhir)", content: "Pengerukan litter basah (caking), penambahan sekam baru, dan pengumpulan feses." }
+                ]
+            },
+            {
+                pekan: "Pekan 12 (M2 Oktober)",
+                topik: "9. Menangani kotoran (Part 2)",
+                panduan: [
+                    { title: "Briefing Teori (Jam ke-1/2)", content: "Pemanfaatan limbah ternak (pupuk kompos / biopond maggot)." },
+                    { title: "Praktikum (Jam ke-3 s.d akhir)", content: "Mencampur kotoran dengan larutan probiotik/EM4 dan molase untuk dekomposisi dan menekan bau." }
+                ]
+            },
+            {
+                pekan: "Pekan 13 (M3 Oktober)",
+                topik: "10. Menangani pasca panen",
+                panduan: [
+                    { title: "Briefing Teori (Jam ke-1/2)", content: "Evaluasi performa akhir. Cara menghitung Indeks Performa (IP) / Broiler Index." },
+                    { title: "Praktikum (Jam ke-3 s.d akhir)", content: "Membersihkan peralatan pasca panen, membongkar sekam kotor, dan evaluasi data panen di LKPD." }
+                ]
+            },
+            {
+                pekan: "Pekan 14 (M4 Oktober)",
+                topik: "11. Prosedur RPA",
+                panduan: [
+                    { title: "Briefing Teori (Jam ke-1/2)", content: "Konsep pemotongan ASUH (Aman, Sehat, Utuh, Halal). Alur scalding (pencelupan) dan evisceration (pengeluaran jeroan)." },
+                    { title: "Praktikum (Jam ke-3 s.d akhir)", content: "Praktik (jika ada fasilitas) atau penayangan video standar RPA, identifikasi bagian karkas ayam." }
+                ]
+            },
+            {
+                pekan: "Pekan 15 (M1 November)",
+                topik: "12. Pengemasan & Pemasaran",
+                panduan: [
+                    { title: "Briefing Teori (Jam ke-1/2)", content: "Menjaga Cold Chain (rantai dingin) daging. Jenis kemasan plastik PE/PP dan vacuum." },
+                    { title: "Praktikum (Jam ke-3 s.d akhir)", content: "Simulasi pengemasan karkas, pelabelan produk, dan penyimpanan di freezer." }
+                ]
+            },
+            {
+                pekan: "Pekan 16 (M2 November)",
+                topik: "12. Proyek Pemasaran Digital",
+                panduan: [
+                    { title: "Briefing & Praktik", content: "Siswa di lab komputer/pakai HP membuat poster digital atau video singkat promosi ayam potong sekolah. Penilaian kreativitas dan pesan promosi." }
+                ]
+            },
+            {
+                pekan: "Pekan 17 (M3 November)",
+                topik: "Review & Persiapan ASAS",
+                panduan: [
+                    { title: "Kegiatan Kelas", content: "Bahas kisi-kisi soal, melengkapi tugas LKPD yang tertinggal, remedial praktikum bagi yang belum kompeten." }
+                ]
+            },
+            {
+                pekan: "Pekan 18 (M4 November)",
+                topik: "Asesmen Sumatif Akhir Semester",
+                panduan: [
+                    { title: "Pelaksanaan ASAS", content: "Ujian tulis dan sumatif akhir semester gasal." }
+                ]
+            }
+        ];
+
+        // State Penyimpanan In-Memory untuk Jurnal
+        // Struktur: { "pekan_0": { "xi_at_1": "catatan...", "xi_at_2": "...", "xi_at_3": "..." } }
+        let journalState = {};
+
+        function initApp() {
+            updateTime();
+            setInterval(updateTime, 1000);
+
+            // Populate Dropdown
+            const selector = document.getElementById('week-selector');
+            rppData.forEach((data, index) => {
+                const option = document.createElement('option');
+                option.value = index;
+                option.textContent = `${data.pekan} - ${data.topik}`;
+                selector.appendChild(option);
+            });
+
+            // Init state dengan empty string
+            rppData.forEach((_, index) => {
+                journalState[`pekan_${index}`] = {
+                    xi_at_1: "",
+                    xi_at_2: "",
+                    xi_at_3: ""
+                };
+            });
+
+            // Load pekan pertama secara default
+            loadWeekData();
+        }
+
+        function loadWeekData() {
+            const index = document.getElementById('week-selector').value;
+            const data = rppData[index];
+            
+            // Update Title
+            document.getElementById('rpp-topic').textContent = data.topik;
+
+            // Update Guide
+            const guideContainer = document.getElementById('rpp-guide');
+            guideContainer.innerHTML = ''; // clear
+            
+            data.panduan.forEach(item => {
+                const div = document.createElement('div');
+                div.className = "bg-white border-l-4 border-brand-500 p-4 rounded-r-lg shadow-sm";
+                div.innerHTML = `
+                    <h4 class="font-bold text-slate-800 text-sm mb-1">${item.title}</h4>
+                    <p class="text-sm text-slate-600 leading-relaxed">${item.content}</p>
+                `;
+                guideContainer.appendChild(div);
+            });
+
+            // Load Journal Notes
+            const currentJournal = journalState[`pekan_${index}`];
+            document.getElementById('note-xi-at-1').value = currentJournal.xi_at_1;
+            document.getElementById('note-xi-at-2').value = currentJournal.xi_at_2;
+            document.getElementById('note-xi-at-3').value = currentJournal.xi_at_3;
+        }
+
+        function saveJournal() {
+            const index = document.getElementById('week-selector').value;
+            
+            journalState[`pekan_${index}`].xi_at_1 = document.getElementById('note-xi-at-1').value;
+            journalState[`pekan_${index}`].xi_at_2 = document.getElementById('note-xi-at-2').value;
+            journalState[`pekan_${index}`].xi_at_3 = document.getElementById('note-xi-at-3').value;
+
+            showToast("Catatan berhasil disimpan untuk pekan ini!", "success");
+        }
+
+        function showToast(message, type = "success") {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            
+            const icon = type === 'success' ? 'fa-check-circle text-green-500' : 'fa-info-circle text-blue-500';
+            const bg = type === 'success' ? 'border-green-200' : 'border-blue-200';
+
+            toast.className = `toast-enter bg-white px-4 py-3 rounded-xl shadow-lg border ${bg} flex items-center gap-3`;
+            toast.innerHTML = `
+                <i class="fa-solid ${icon} text-lg"></i>
+                <span class="text-sm font-medium text-slate-700">${message}</span>
+            `;
+
+            container.appendChild(toast);
+
+            // Remove after 3 seconds
+            setTimeout(() => {
+                toast.classList.replace('toast-enter', 'toast-leave');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        function switchTab(tabId) {
+            // Reset buttons
+            document.getElementById('btn-jadwal').className = 'nav-btn w-full flex items-center px-3 py-3 rounded-xl text-brand-100 transition-all hover:bg-brand-700 hover:text-white';
+            document.getElementById('btn-rpp').className = 'nav-btn w-full flex items-center px-3 py-3 rounded-xl text-brand-100 transition-all hover:bg-brand-700 hover:text-white';
+            
+            // Hide views
+            document.getElementById('view-jadwal').classList.add('hidden');
+            document.getElementById('view-rpp').classList.add('hidden');
+
+            if(tabId === 'jadwal') {
+                document.getElementById('btn-jadwal').className = 'nav-btn w-full flex items-center px-3 py-3 rounded-xl bg-brand-700 text-white transition-all hover:bg-brand-600';
+                document.getElementById('view-jadwal').classList.remove('hidden');
+                document.getElementById('header-title').textContent = 'Jadwal & Waktu Mengajar';
+            } else {
+                document.getElementById('btn-rpp').className = 'nav-btn w-full flex items-center px-3 py-3 rounded-xl bg-brand-700 text-white transition-all hover:bg-brand-600';
+                document.getElementById('view-rpp').classList.remove('hidden');
+                document.getElementById('header-title').textContent = 'RPP & Jurnal Mengajar';
+            }
+        }
+
+        function updateTime() {
+            const now = new Date();
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            document.getElementById('current-time').textContent = `${hours}:${minutes}`;
+        }
+
+        // Initialize on load
+        window.onload = initApp;
+
+    </script>
+</body>
+</html>
